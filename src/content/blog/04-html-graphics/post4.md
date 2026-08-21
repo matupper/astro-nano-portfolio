@@ -12,7 +12,7 @@ The video revolves around one deceptively simple formula that projects a point i
 ```
 At a high level, this assumes your “screen” is centered at the origin (0, 0). Any point in 3D space is pulled closer to that origin the farther away it is along the z-axis. In other words, objects appear smaller as they move away from the camera. Exactly what you’d expect from perspective.
 
-I’m still working on how to explain this purely with words, as I was failing at getting my freinds to understand this, but it really clicks once you see it visually. Thankfully, Tsoding does an incredible job walking through the idea step by step, building a simple demo from scratch using nothing but an HTML canvas, a bit of JavaScript, and some very approachable math.
+I’m still working on how to explain this purely with words, as I was failing at getting my friends to understand this, but it really clicks once you see it visually. Thankfully, Tsoding does an incredible job walking through the idea step by step, building a simple demo from scratch using nothing but an HTML canvas, a bit of JavaScript, and some very approachable math.
 
 By the end of the video, you’re looking at a convincingly rotating 3D cube rendered entirely in software. No engines, no libraries — just math. Seeing that come together was insanely exciting.
 
