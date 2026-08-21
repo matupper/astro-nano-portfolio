@@ -1,6 +1,6 @@
 ---
 title: "Finally Learning Blender"
-description: "After years of flase starts, I finally sat down and properly learned some Blender"
+description: "After years of false starts, I finally sat down and properly learned some Blender"
 date: "01/21/2026"
 draft: false
 ---
@@ -24,9 +24,9 @@ While animating, something interesting happened. As I scrubbed through Blender�
 
 After finishing the walk cycle, I wanted to take things a step further and see what it would be like to get my Blender models and animations into Godot, which is still my game engine of choice. I quickly made an idle and a run cycle animation to accompany the walk cycle, then exported everything and pulled it into Godot.
 
-The process was surprisingly straightforward. Within no time, I had my character rigged up to a CharacterBody3D, animations hooked up, and the model walking around an empty scene. My run cycle got a little messed up whe importing to Godot. I figured out it was something wrong wiht how I was exporting my deformation bones, but as this was a first pass intended for learning the workflow I didnt bother to correct it this time around.
+The process was surprisingly straightforward. Within no time, I had my character rigged up to a CharacterBody3D, animations hooked up, and the model walking around an empty scene. My run cycle got a little messed up when importing to Godot. I figured out it was something wrong with how I was exporting my deformation bones, but as this was a first pass intended for learning the workflow I didn't bother to correct it this time around.
 
-![My first animated character walkign in Gofot](./Char1GodotCut.gif)
+![My first animated character walking in Godot](./Char1GodotCut.gif)
 
 Seeing my own animated character moving around in-engine for the first time was very motivating. That first pass—modeling, rigging, animating, exporting, and controlling a character in Godot—sparked a whole new level of excitement for me. It pushed me to start thinking about a more focused and organized project, which I’ve already begun working on.
 
