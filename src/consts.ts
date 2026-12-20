@@ -59,7 +59,7 @@ export const REVIEWS: Metadata = {
 // Portrait photos: drop images into src/assets/about/ (they cycle in file-name order).
 export const ABOUT: About = {
   INTRO: [
-    "I was born in Toronto, moved to Chile, where most of my family is from, and now live in Oregon. So I'm a citizen of three countries, which is my go-to fun fact. 🇺🇸 🇨🇦 🇨🇱",
+    "I was born in Canada and have naturalized citizenship in Chile and the United States, so a fun fact about me is that I'm a citizen of three countries. 🇺🇸 🇨🇦 🇨🇱",
     "I grew up on computers, mostly because of video games, and I've always wanted to know how they work. Lately I've been reading more and going on a walk every morning. Most of my free time goes to my friends, who mean a lot to me.",
   ],
   OFF_THE_CLOCK: [
