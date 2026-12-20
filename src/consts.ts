@@ -66,6 +66,7 @@ export const ABOUT: About = {
     { LABEL: "guitar", TEXT: "Learning Nick Drake and Elliott Smith songs, which means a lot of alternate tunings." },
     { LABEL: "game dev", TEXT: "Working on Hunter Hunted and UVG. Games like Outer Wilds are why I want to make my own, and someday I'd like to do it full time as an indie dev." },
     { LABEL: "graphics", TEXT: "Where engineering meets art. I got pulled in by physics and simulation, and by how strange it is that we can recreate the way we experience the universe inside a computer." },
+    { LABEL: "truck", TEXT: "A year ago I bought a 1985 Nissan 720 pickup and started restoring it. The goal is to get it running perfectly and upgrade it a little, so it can be my daily driver and take me camping. Random car guy stuff." },
   ],
 };
 
