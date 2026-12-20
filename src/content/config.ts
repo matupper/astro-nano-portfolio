@@ -31,7 +31,7 @@ const projects = defineCollection({
   // Only treat each project's `index.md(x)` as a content entry.
   // This prevents demo folders (README/package.json/etc) from being parsed as entries.
   loader: glob({ pattern: "**/index.{md,mdx}", base: "./src/content/projects" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
@@ -42,6 +42,8 @@ const projects = defineCollection({
     status: z.enum(["in progress", "done"]).optional(),
     // Short stack label for cards, e.g. "Unity" or "Expo · TypeScript"
     stack: z.string().optional(),
+    // Card thumbnail, relative to index.md, e.g. "./preview.gif" (gifs stay animated)
+    thumbnail: image().optional(),
   }),
 });
 

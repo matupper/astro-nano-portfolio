@@ -4,6 +4,7 @@ description: "An interactive Unity application for exploring the scale of the un
 date: "Jun 30 2026"
 demoURL: ""
 repoURL: "https://github.com/matupper/Pulsar-Map-Visualization"
+thumbnail: "./pulsar-closeup.gif"
 draft: false
 ---
 

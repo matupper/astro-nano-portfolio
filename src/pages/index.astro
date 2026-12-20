@@ -75,16 +75,16 @@ const years = (start: Date, end: Date | string) => {
       )}
 
       <section class="animate flex flex-col gap-3.5">
-        <SectionHeader title="Journal" href="/blog" linkText="all entries" />
-        <div class="flex flex-col border-t hairline">
-          {blog.map((post) => <JournalRow entry={post} />)}
+        <SectionHeader title="Projects" href="/projects" linkText="all projects" />
+        <div class="flex flex-col gap-3">
+          {projects.map((project) => <ProjectCard entry={project} />)}
         </div>
       </section>
 
       <section class="animate flex flex-col gap-3.5">
-        <SectionHeader title="Projects" href="/projects" linkText="all projects" />
-        <div class="flex flex-col gap-3">
-          {projects.map((project) => <ProjectCard entry={project} />)}
+        <SectionHeader title="Journal" href="/blog" linkText="all entries" />
+        <div class="flex flex-col border-t hairline">
+          {blog.map((post) => <JournalRow entry={post} />)}
         </div>
       </section>
 

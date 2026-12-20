@@ -4,6 +4,7 @@ description: "My Intro to Graphics Final Project"
 date: "Mar 18 2024"
 demoURL: ""
 repoURL: ""
+thumbnail: "./PacMan.gif"
 draft: false
 ---
 ## 3D Pac-Man (OpenGL)

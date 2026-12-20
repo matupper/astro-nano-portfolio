@@ -4,6 +4,7 @@ description: "My capstone: a location-based forum for finding local musicians, h
 date: "Jun 05 2025"
 stack: "Next.js · Supabase"
 repoURL: "https://github.com/tankit03/Jam-Sesh-web"
+thumbnail: "./logo.png"
 draft: false
 ---
 

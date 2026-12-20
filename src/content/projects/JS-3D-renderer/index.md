@@ -4,6 +4,7 @@ description: "A simple, custom 3D graphics pipeline in JavaScript."
 date: "Jan 14 2026"
 demoURL: "/demos/js-3d-renderer/index.html"
 repoURL: "https://github.com/matupper/3D-graphics-renderer"
+thumbnail: "../../blog/04-html-graphics/Rotating Cube.gif"
 draft: false
 ---
 
