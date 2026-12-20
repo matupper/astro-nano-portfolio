@@ -6,7 +6,7 @@ import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import SectionHeader from "@components/SectionHeader.astro";
 import Stars from "@components/Stars.astro";
-import { SITE, SOCIALS, ABOUT, ABOUT_PAGE } from "@consts";
+import { SITE, ABOUT, ABOUT_PAGE } from "@consts";
 
 // Portrait photos: every image in src/assets/about/, in file-name order.
 const photoModules = import.meta.glob<{ default: ImageMetadata }>(
@@ -112,16 +112,6 @@ const offTheClock = ABOUT.OFF_THE_CLOCK.filter((x) => x.TEXT.trim());
           </div>
         </section>
       )}
-
-      <section class="animate flex flex-col gap-3 pt-6 border-t hairline">
-        <p class="heading m-0 font-semibold">Say hi.</p>
-        <div class="flex flex-wrap gap-4 font-mono text-[13px]">
-          {SOCIALS.map((s) => (
-            <a href={s.HREF} target="_blank" rel="noreferrer" class="link">{s.NAME}</a>
-          ))}
-          <a href={`mailto:${SITE.EMAIL}`} class="link">email</a>
-        </div>
-      </section>
     </div>
   </Container>
 </PageLayout>
