@@ -13,6 +13,8 @@ Jam Sesh is a web app for plugging into your local music scene. It works like a 
 
 I proposed it as my capstone project because I kept running into the same problem myself. Shows in the underground scene are spread across flyers, group chats and word of mouth, and there's no single place to find them.
 
+I came up with the idea and led the project. I owned the spec and requirements and built most of what we demoed at the expo.
+
 ## What it does
 
 - Profiles with an avatar, bio and instrument tags
