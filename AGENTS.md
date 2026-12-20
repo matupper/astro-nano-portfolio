@@ -64,6 +64,7 @@ demoURL: ""            # optional — live demo link
 repoURL: "https://..." # optional — source repo link
 status: "in progress"  # optional — shows instead of the date and sorts first
 stack: "Unity"         # optional — short label on cards
+thumbnail: "./preview.gif" # optional — card image, relative to index.md (gifs stay animated)
 draft: false           # optional
 ```
 The loader pattern is `**/index.{md,mdx}` specifically so a project folder can hold extra files
@@ -118,6 +119,9 @@ The site's look is an intentionally simple gray/blue scheme, defined as Tailwind
 - Text: `text-heading-*` (Gunmetal/Alabaster) and softened `text-primary-*` variants
 - Accent: `text-accent` / `text-accent-muted` — Royal Blue (`rgba(54, 101, 211, ...)` / `#3556AC`)
 - Borders and hover states derive from the same grey/blue pair at varying opacity
+
+**Brand mark:** `public/MATCube.svg`, Matías's RGB cube with "MAT" (XYZ axes + his initials), is
+his personal branding. It sits next to his name in the header and is the favicon. Keep it.
 
 Dec 2026 facelift additions (same palette): JetBrains Mono for labels and dates (`font-mono`,
 `.label`, `.meta`), `text-link-*` (royal blue tuned for 4.5:1 contrast), `text-muted-*`, and solid
