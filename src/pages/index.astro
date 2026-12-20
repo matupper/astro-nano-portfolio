@@ -52,7 +52,7 @@ const years = (start: Date, end: Date | string) => {
           {SOCIALS.filter((s) => s.NAME !== "instagram").map((s) => (
             <a href={s.HREF} target="_blank" rel="noreferrer" class="px-3.5 py-2.5 rounded-md border hairline heading hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors duration-200">{s.NAME}</a>
           ))}
-          <a href="#connect" class="px-3.5 py-2.5 rounded-md bg-theme-accent text-white hover:brightness-110 transition">get in touch</a>
+          <a href={`mailto:${SITE.EMAIL}`} class="px-3.5 py-2.5 rounded-md bg-theme-accent text-white hover:brightness-110 transition">get in touch</a>
         </div>
       </section>
 
@@ -110,16 +110,6 @@ const years = (start: Date, end: Date | string) => {
         </div>
       </section>
 
-      <section id="connect" class="animate flex flex-col gap-3 pt-6 border-t hairline">
-        <p class="heading m-0 font-semibold">Let's connect.</p>
-        <div class="flex flex-wrap gap-4 font-mono text-[13px]">
-          {SOCIALS.map((s) => (
-            <a href={s.HREF} target="_blank" rel="noreferrer" class="link" aria-label={`${SITE.NAME} on ${s.NAME}`}>{s.NAME}</a>
-          ))}
-          <a href={`mailto:${SITE.EMAIL}`} class="link">{SITE.EMAIL}</a>
-          <a href="/rss.xml" class="link">rss</a>
-        </div>
-      </section>
     </div>
   </Container>
 </PageLayout>
