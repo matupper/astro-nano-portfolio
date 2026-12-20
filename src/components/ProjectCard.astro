@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import { entryHref } from "@lib/utils";
+
+type Props = { entry: CollectionEntry<"projects"> };
+const { entry } = Astro.props;
+const { title, description, date, status, stack, thumbnail } = entry.data;
+const when = status === "in progress"
+  ? "in progress"
+  : date.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+const meta = [when, stack].filter(Boolean).join(" · ");
+---
+
+<a href={entryHref(entry)} class:list={["grid gap-4 items-center p-3.5 rounded-[10px] border hairline hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors duration-200", thumbnail ? "grid-cols-[112px_minmax(0,1fr)]" : "grid-cols-1 p-[18px]"]}>
+  {thumbnail && (
+    <Image src={thumbnail} alt="" width={224} class="w-[112px] aspect-[4/3] object-cover rounded-md bg-black/[0.05] dark:bg-white/[0.07]" />
+  )}
+  <span class="flex flex-col gap-1.5 min-w-0">
+    <span class="flex flex-wrap justify-between gap-x-2 gap-y-0.5">
+      <span class="heading font-semibold">{title}</span>
+      <span class="font-mono text-xs text-theme-text-muted-light dark:text-theme-text-muted-dark">{meta}</span>
+    </span>
+    <span class="text-sm">{description}</span>
+  </span>
+</a>

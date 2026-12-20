@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { entryHref } from "@lib/utils";
+
+type Props = { entry: CollectionEntry<"blog"> };
+const { entry } = Astro.props;
+const d = entry.data.date;
+const date = d.toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "2-digit", timeZone: "UTC" }).replace(",", "");
+---
+
+<a href={entryHref(entry)} class="grid grid-cols-[88px_minmax(0,1fr)] gap-4 py-4 px-1 border-b hairline hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors duration-200">
+  <span class="meta pt-0.5">{date}</span>
+  <span class="flex flex-col gap-1">
+    <span class="heading font-semibold">{entry.data.title}</span>
+    <span class="text-sm">{entry.data.description}</span>
+    {entry.data.tags.length > 0 && (
+      <span class="font-mono text-xs text-theme-text-link-light dark:text-theme-text-link-dark">
+        {entry.data.tags.map((t) => `#${t}`).join(" ")}
+      </span>
+    )}
+  </span>
+</a>

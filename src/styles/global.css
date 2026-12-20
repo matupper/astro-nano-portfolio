@@ -1,3 +1,11 @@
+/* Flag emoji for Windows, which has none (Twemoji, CC-BY 4.0, via country-flag-emoji-polyfill). */
+@font-face {
+  font-family: "Twemoji Country Flags";
+  unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F;
+  src: url("/fonts/TwemojiCountryFlags.woff2") format("woff2");
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -31,6 +39,7 @@ header {
   @apply fixed top-0 left-0 right-0 z-50 py-5;
   @apply bg-theme-bg-light/75 dark:bg-theme-bg-dark/25;
   @apply backdrop-blur-sm saturate-200;
+  @apply border-b border-theme-border-light-subtle dark:border-theme-border-dark-subtle;
 }
 
 main {
@@ -74,4 +83,32 @@ html #back-to-top {
 
 html.scrolled #back-to-top {
   @apply opacity-100 pointer-events-auto;
+}
+/* Facelift (Dec 2026): shared text styles */
+@layer components {
+  .label {
+    @apply font-mono text-[13px] font-medium uppercase tracking-[0.08em];
+    @apply text-theme-text-muted-light dark:text-theme-text-muted-dark;
+  }
+  .meta {
+    @apply font-mono text-[13px] text-theme-text-muted-light dark:text-theme-text-muted-dark;
+  }
+  .link {
+    @apply text-theme-text-link-light dark:text-theme-text-link-dark;
+    @apply hover:text-theme-text-heading-light hover:dark:text-theme-text-heading-dark transition-colors duration-200;
+  }
+  .heading {
+    @apply text-theme-text-heading-light dark:text-theme-text-heading-dark;
+  }
+  .hairline {
+    @apply border-theme-border-light-subtle dark:border-theme-border-dark-subtle;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate { @apply opacity-100 translate-y-0 transition-none; }
+}
+
+[hidden] {
+  display: none !important;
 }

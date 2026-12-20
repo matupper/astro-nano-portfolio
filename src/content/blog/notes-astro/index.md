@@ -2,6 +2,7 @@
 title: "Notes: Astro"
 description: "These are my personal notes for Astro and maintaining this site."
 date: 12/31/2025
+tags: ["meta"]
 draft: false
 ---
 These are my personal notes for Astro and maintaining this site.

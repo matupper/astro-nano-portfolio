@@ -1,10 +1,10 @@
 ---
-import { type CollectionEntry, getCollection, render } from "astro:content";
+import { type CollectionEntry, getCollection, getEntry, render } from "astro:content";
+import { entryHref } from "@lib/utils";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import FormattedDate from "@components/FormattedDate.astro";
 import { readingTime } from "@lib/utils";
-import BackToPrev from "@components/BackToPrev.astro";
 
 export async function getStaticPaths() {
   const posts = (await getCollection("blog"))
@@ -19,28 +19,35 @@ type Props = CollectionEntry<"blog">;
 
 const post = Astro.props;
 const { Content } = await render(post);
+const { tags, builtWith, project } = post.data;
+const projectEntry = project ? await getEntry("projects", `${project}/index`) : undefined;
 ---
 
 <PageLayout title={post.data.title} description={post.data.description}>
   <Container>
     <div class="animate">
-      <BackToPrev href="/blog">
-        Back to blog
-      </BackToPrev>
+      <a href="/blog" class="link font-mono text-[13px]">← journal</a>
     </div>
-    <div class="space-y-1 my-10">
-      <div class="animate flex items-center gap-1.5">
-        <div class="font-base text-sm">
-          <FormattedDate date={post.data.date} />
-        </div>
-        &bull;
-        <div class="font-base text-sm">
-          {readingTime(post.body)}
-        </div>
+    <div class="flex flex-col gap-5 my-10">
+      <div class="animate flex flex-wrap items-center gap-3 meta">
+        <FormattedDate date={post.data.date} />
+        <span aria-hidden="true">·</span>
+        <span>{readingTime(post.body)}</span>
+        {tags.length > 0 && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span class="text-theme-text-link-light dark:text-theme-text-link-dark">{tags.map((t) => `#${t}`).join(" ")}</span>
+          </>
+        )}
       </div>
-      <div class="animate text-2xl font-semibold text-theme-text-heading-light dark:text-theme-text-heading-dark">
-        {post.data.title}
-      </div>
+      <h1 class="animate heading m-0 text-[40px] leading-[1.15] font-bold tracking-[-0.02em]">{post.data.title}</h1>
+      <p class="animate m-0 text-lg">{post.data.description}</p>
+      {(builtWith || projectEntry) && (
+        <dl class="animate m-0 grid grid-cols-[96px_minmax(0,1fr)] gap-x-4 gap-y-1.5 px-4 py-3.5 rounded-lg bg-black/[0.04] dark:bg-white/[0.05] font-mono text-[13px]">
+          {builtWith && (<><dt class="text-theme-text-muted-light dark:text-theme-text-muted-dark">built with</dt><dd class="m-0 heading">{builtWith}</dd></>)}
+          {projectEntry && (<><dt class="text-theme-text-muted-light dark:text-theme-text-muted-dark">project</dt><dd class="m-0">{projectEntry.data.draft ? <span class="heading">{projectEntry.data.title}</span> : <a class="link" href={entryHref(projectEntry)}>{projectEntry.data.title}</a>}</dd></>)}
+        </dl>
+      )}
     </div>
     <article class="animate">
       <Content />

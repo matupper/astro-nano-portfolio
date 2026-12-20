@@ -2,6 +2,7 @@
 title: "My Graphics Baseline"
 description: "What I learned in CS 450: Intro to Graphics."
 date: "01/02/2026"
+tags: ["graphics", "school"]
 draft: false
 ---
 In Fall 2024, I took Intro to Computer Graphics with Mike Bailey. It was my first time learning computer graphics in an academic setting, and over the course of ten weeks we covered a wide range of foundational topics—from a brief history of computer graphics to core OpenGL concepts like lighting, keyframe animation, display lists, and the graphics pipeline.
