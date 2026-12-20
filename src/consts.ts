@@ -16,7 +16,10 @@ export const HOME: Metadata = {
 export const TAGLINE = "Software engineer, Oregon State '26";
 
 // Paragraphs under your name on the home page. Leave empty to hide.
-export const INTRO: string[] = [];
+export const INTRO: string[] = [
+  "I like building things that solve problems I've run into myself. The best moment of my degree was showing Jam Sesh, my capstone app for finding house shows, at the engineering expo and having strangers ask how they could sign up. I'm chasing that feeling in whatever I work on next.",
+  "Most of what I build now starts as a conversation with Claude. I used to jump straight in and figure it out as I went. Now I start with a plan and a real research phase, and then build.",
+];
 
 // The "Now" card on the home page. Set to null to hide it.
 export const NOW: Now | null = {
@@ -55,11 +58,14 @@ export const REVIEWS: Metadata = {
 // About page text. Empty strings and empty lists are hidden.
 // Portrait photos: drop images into src/assets/about/ (they cycle in file-name order).
 export const ABOUT: About = {
-  INTRO: [],
+  INTRO: [
+    "I was born in Toronto, moved to Chile, where most of my family is from, and now live in Oregon. So I'm a citizen of three countries, which is my go-to fun fact.",
+    "I grew up on computers, mostly because of video games, and I've always wanted to know how they work. Lately I've been reading more and going on a walk every morning. Most of my free time goes to my friends, who mean a lot to me.",
+  ],
   OFF_THE_CLOCK: [
-    { LABEL: "guitar", TEXT: "" },
-    { LABEL: "game dev", TEXT: "" },
-    { LABEL: "graphics", TEXT: "" },
+    { LABEL: "guitar", TEXT: "Learning Nick Drake and Elliott Smith songs, which means a lot of alternate tunings." },
+    { LABEL: "game dev", TEXT: "Working on Hunter Hunted and UVG. Games like Outer Wilds are why I want to make my own, and someday I'd like to do it full time as an indie dev." },
+    { LABEL: "graphics", TEXT: "Where engineering meets art. I got pulled in by physics and simulation, and by how strange it is that we can recreate the way we experience the universe inside a computer." },
   ],
 };
 
