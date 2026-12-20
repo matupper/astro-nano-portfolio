@@ -2,6 +2,7 @@
 title: "Demystifying 3D Graphics: Divide by Z"
 description: "3D graphics from scratch, made with HTML + JS"
 date: "01/03/2026"
+tags: ["graphics"]
 draft: false
 ---
 Now that I’ve gone all-in on a graphics programming kick, I’ve been watching a ton of videos on graphics fundamentals. The other night, I stumbled across a YouTube video titled [“One Formula That Demystifies 3D Graphics”](https://www.youtube.com/watch?v=qjWkNZ0SXfo) by [Tsoding](https://www.youtube.com/@Tsoding), and it absolutely blew my mind.

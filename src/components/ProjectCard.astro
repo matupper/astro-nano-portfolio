@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { entryHref } from "@lib/utils";
+
+type Props = { entry: CollectionEntry<"projects"> };
+const { entry } = Astro.props;
+const { title, description, date, status, stack } = entry.data;
+const when = status === "in progress"
+  ? "in progress"
+  : date.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+const meta = [when, stack].filter(Boolean).join(" · ");
+---
+
+<a href={entryHref(entry)} class="flex flex-col gap-1.5 p-[18px] rounded-[10px] border hairline hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors duration-200">
+  <span class="flex flex-wrap justify-between gap-2">
+    <span class="heading font-semibold">{title}</span>
+    <span class="font-mono text-xs text-theme-text-muted-light dark:text-theme-text-muted-dark">{meta}</span>
+  </span>
+  <span class="text-sm">{description}</span>
+</a>

@@ -1,140 +1,124 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getCollection } from "astro:content";
 import Container from "@components/Container.astro";
 import PageLayout from "@layouts/PageLayout.astro";
-import ArrowCard from "@components/ArrowCard.astro";
-import Link from "@components/Link.astro";
-import { dateRange } from "@lib/utils";
-import { SITE, HOME, SOCIALS } from "@consts";
+import SectionHeader from "@components/SectionHeader.astro";
+import JournalRow from "@components/JournalRow.astro";
+import ProjectCard from "@components/ProjectCard.astro";
+import PlayGrid from "@components/PlayGrid.astro";
+import { SITE, HOME, SOCIALS, TAGLINE, INTRO, NOW } from "@consts";
 
 const blog = (await getCollection("blog"))
-  .filter(post => !post.data.draft)
+  .filter((post) => !post.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0,SITE.NUM_POSTS_ON_HOMEPAGE);
+  .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
 
 const projects = (await getCollection("projects"))
-  .filter(project => !project.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0,SITE.NUM_PROJECTS_ON_HOMEPAGE);
-
-const allwork = (await getCollection("work"))
-  .sort((a, b) => new Date(b.data.dateStart).valueOf() - new Date(a.data.dateStart).valueOf())
-  .slice(0,SITE.NUM_WORKS_ON_HOMEPAGE);
-
-const work = await Promise.all(
-  allwork.map(async (item) => {
-    const { Content } = await render(item);
-    return { ...item, Content };
+  .filter((project) => !project.data.draft)
+  .sort((a, b) => {
+    // in-progress work first, then newest
+    const ip = Number(b.data.status === "in progress") - Number(a.data.status === "in progress");
+    return ip || b.data.date.valueOf() - a.data.date.valueOf();
   })
-);
+  .slice(0, SITE.NUM_PROJECTS_ON_HOMEPAGE);
+
+const play = (await getCollection("play"))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 2);
+
+const work = (await getCollection("work"))
+  .sort((a, b) => new Date(b.data.dateStart).valueOf() - new Date(a.data.dateStart).valueOf())
+  .slice(0, SITE.NUM_WORKS_ON_HOMEPAGE);
+
+const years = (start: Date, end: Date | string) => {
+  const s = start.getUTCFullYear();
+  const e = typeof end === "string" ? end : end.getUTCFullYear();
+  return s === e ? `${s}` : `${s}–${typeof e === "number" ? String(e).slice(2) : e}`;
+};
 
 ---
 
 <PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
   <Container>
-    <h4 class="animate font-semibold text-theme-text-heading-light dark:text-theme-text-heading-dark">
-      Hi, I'm Matias <span class="text-xl">👋🏻</span> 
-    </h4>
-    <div class="space-y-16">
-      <section>
-        <article class="space-y-4">
-          <p class="animate">
-            I’m a computer science student at Oregon State University exploring computer graphics through hands-on projects.
-            This site is a collection of my work and what I’m learning as I build my way into that space.
-          </p>
-        </article>
-      </section>
-
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h5 class="font-semibold text-theme-text-heading-light dark:text-theme-text-heading-dark">
-            Latest posts
-          </h5>
-          <Link href="/blog">
-            See all posts
-          </Link>
+    <div class="flex flex-col gap-[72px]">
+      <section class="animate flex flex-col gap-5">
+        <div class="flex flex-col gap-2">
+          <h1 class="heading m-0 text-[44px] leading-[1.1] tracking-[-0.02em] font-bold">{SITE.NAME}</h1>
+          <p class="meta m-0 text-[15px]">{TAGLINE}</p>
         </div>
-        <ul class="flex flex-col gap-4">
-          {blog.map(post => (
-            <li>
-              <ArrowCard entry={post} />
-            </li>
+        {INTRO.map((p) => <p class="m-0 max-w-[560px]">{p}</p>)}
+        <div class="flex flex-wrap gap-2.5 font-mono text-[13px]">
+          {SOCIALS.filter((s) => s.NAME !== "instagram").map((s) => (
+            <a href={s.HREF} target="_blank" rel="noreferrer" class="px-3.5 py-2.5 rounded-md border hairline heading hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors duration-200">{s.NAME}</a>
           ))}
-        </ul>
-      </section>
-
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h5 class="font-semibold text-theme-text-heading-light dark:text-theme-text-heading-dark">
-            Work Experience
-          </h5>
-          <Link href="/work">
-            See all work
-          </Link>
+          <a href="#connect" class="px-3.5 py-2.5 rounded-md bg-theme-accent text-white hover:brightness-110 transition">get in touch</a>
         </div>
-        <ul class="flex flex-col space-y-4">
-          {work.map(entry => (
-            <li>
-              <div class="text-sm opacity-75">
-                {dateRange(entry.data.dateStart, entry.data.dateEnd)}
-              </div>
-              <div class="font-semibold text-theme-text-heading-light dark:text-theme-text-heading-dark">
-                {entry.data.company}
-              </div>
-              <div class="text-sm opacity-75">
-                {entry.data.role}
-              </div>
-              <article>
-                <entry.Content />
-              </article>
-            </li>
-          ))}
-        </ul>
       </section>
 
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h5 class="font-semibold text-theme-text-heading-light dark:text-theme-text-heading-dark">
-            Recent projects
-          </h5>
-          <Link href="/projects">
-            See all projects
-          </Link>
+      {NOW && (
+        <section class="animate flex flex-col gap-3.5">
+          <SectionHeader title="Now" />
+          <div class="flex flex-col gap-2.5 p-[22px] rounded-[10px] border border-theme-accent/55 bg-theme-accent/[0.08]">
+            <div class="flex flex-wrap gap-2.5 items-center justify-between">
+              <div class="heading font-semibold text-lg">
+                {NOW.HREF ? <a href={NOW.HREF} class="hover:underline underline-offset-2">{NOW.TITLE}</a> : NOW.TITLE}
+              </div>
+              <div class="flex items-center gap-2 font-mono text-xs text-theme-text-link-light dark:text-theme-text-link-dark">
+                <span class="size-2 rounded-full bg-[#3FA463] dark:bg-[#6FD08C]" aria-hidden="true"></span>{NOW.STATUS}
+              </div>
+            </div>
+            <p class="m-0">{NOW.DESCRIPTION}</p>
+            {NOW.BUILT_WITH && <div class="font-mono text-xs text-theme-text-muted-light dark:text-theme-text-muted-dark">built with: {NOW.BUILT_WITH}</div>}
+          </div>
+        </section>
+      )}
+
+      <section class="animate flex flex-col gap-3.5">
+        <SectionHeader title="Journal" href="/blog" linkText="all entries" />
+        <div class="flex flex-col border-t hairline">
+          {blog.map((post) => <JournalRow entry={post} />)}
         </div>
-        <ul class="flex flex-col gap-4">
-          {projects.map(project => (
-            <li>
-              <ArrowCard entry={project} />
-            </li>
-          ))}
-        </ul>
       </section>
 
-      <section class="animate space-y-4">
-        <h5 class="font-semibold text-theme-text-heading-light dark:text-theme-text-heading-dark">
-          Let's Connect
-        </h5>
-        <article>
-          <p>
-            If you want to get in touch with me about something or just to say hi,
-            reach out on social media or send me an email.
-          </p>
-        </article>
-        <ul class="flex flex-wrap gap-2">
-          {SOCIALS.map(SOCIAL => (
-            <li class="flex gap-x-2 text-nowrap">
-              <Link href={SOCIAL.HREF} external aria-label={`${SITE.NAME} on ${SOCIAL.NAME}`}>
-                {SOCIAL.NAME}
-              </Link>
-              {"/"}
-            </li>
+      <section class="animate flex flex-col gap-3.5">
+        <SectionHeader title="Projects" href="/projects" linkText="all projects" />
+        <div class="flex flex-col gap-3">
+          {projects.map((project) => <ProjectCard entry={project} />)}
+        </div>
+      </section>
+
+      {play.length > 0 && (
+        <section class="animate flex flex-col gap-3.5">
+          <SectionHeader title="Play" href="/play" linkText="all" />
+          <PlayGrid entries={play} />
+        </section>
+      )}
+
+      <section class="animate flex flex-col gap-3.5">
+        <SectionHeader title="Work" href="/work" linkText="all work" />
+        <div class="flex flex-col border-t hairline">
+          {work.map((entry) => (
+            <div class="grid grid-cols-[88px_minmax(0,1fr)] gap-4 py-3.5 px-1 border-b hairline">
+              <span class="meta pt-0.5">{years(entry.data.dateStart, entry.data.dateEnd)}</span>
+              <span class="flex flex-col">
+                <span class="heading font-semibold">{entry.data.company}</span>
+                <span class="text-sm">{entry.data.role}</span>
+              </span>
+            </div>
           ))}
-          <li class="line-clamp-1">
-            <Link href={`mailto:${SITE.EMAIL}`} aria-label={`Email ${SITE.NAME}`}>
-              {SITE.EMAIL}
-            </Link>
-          </li>
-        </ul>
+        </div>
+      </section>
+
+      <section id="connect" class="animate flex flex-col gap-3 pt-6 border-t hairline">
+        <p class="heading m-0 font-semibold">Let's connect.</p>
+        <div class="flex flex-wrap gap-4 font-mono text-[13px]">
+          {SOCIALS.map((s) => (
+            <a href={s.HREF} target="_blank" rel="noreferrer" class="link" aria-label={`${SITE.NAME} on ${s.NAME}`}>{s.NAME}</a>
+          ))}
+          <a href={`mailto:${SITE.EMAIL}`} class="link">{SITE.EMAIL}</a>
+          <a href="/rss.xml" class="link">rss</a>
+        </div>
       </section>
     </div>
   </Container>

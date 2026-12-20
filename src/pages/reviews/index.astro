@@ -1,0 +1,99 @@
+---
+import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
+import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import Stars from "@components/Stars.astro";
+import { REVIEWS } from "@consts";
+
+const all = (await getCollection("reviews"))
+  .filter((r) => !r.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const withContent = await Promise.all(all.map(async (r) => ({ ...r, Content: (await render(r)).Content })));
+const tabs = [
+  { id: "movies", label: "movies", items: withContent.filter((r) => r.data.kind === "movie") },
+  { id: "books", label: "books", items: withContent.filter((r) => r.data.kind === "book") },
+].filter((t) => t.items.length > 0);
+
+const shortDate = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "2-digit", timeZone: "UTC" });
+---
+
+<PageLayout title={REVIEWS.TITLE} description={REVIEWS.DESCRIPTION}>
+  <Container>
+    <div class="flex flex-col gap-7">
+      <div class="animate"><a href="/about" class="link font-mono text-[13px]">← about</a></div>
+      <h1 class="animate heading m-0 text-4xl leading-[1.15] font-bold tracking-[-0.02em]">Watched &amp; read</h1>
+
+      {tabs.length === 0 && <p class="animate meta m-0">No reviews yet.</p>}
+
+      {tabs.length > 1 && (
+        <div role="tablist" aria-label="Reviews" class="animate flex gap-2 font-mono text-[13px]">
+          {tabs.map((t, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${t.id}`}
+              aria-controls={`panel-${t.id}`}
+              aria-selected={i === 0 ? "true" : "false"}
+              class="px-4 py-2.5 rounded-md border hairline text-theme-text-muted-light dark:text-theme-text-muted-dark aria-selected:border-theme-accent aria-selected:bg-theme-accent/[0.18] aria-selected:text-theme-text-heading-light aria-selected:dark:text-theme-text-heading-dark"
+            >
+              {t.label} · {t.items.length}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {tabs.map((t, i) => (
+        <section id={`panel-${t.id}`} role={tabs.length > 1 ? "tabpanel" : undefined} aria-labelledby={tabs.length > 1 ? `tab-${t.id}` : undefined} class="animate flex flex-col gap-7" data-panel hidden={tabs.length > 1 && i !== 0}>
+          {tabs.length === 1 && <h2 class="label m-0">{t.label}</h2>}
+          <div class="grid grid-cols-5 gap-2.5">
+            {t.items.slice(0, 5).map((r) => (
+              <div class="flex flex-col gap-1.5">
+                {r.data.cover ? (
+                  <Image src={r.data.cover} alt={r.data.title} width={240} class="w-full aspect-[2/3] object-cover rounded-md" />
+                ) : (
+                  <div class="w-full aspect-[2/3] rounded-md bg-black/[0.06] dark:bg-white/[0.08] border hairline p-2 flex items-end font-mono text-[10px] leading-tight text-theme-text-muted-light dark:text-theme-text-muted-dark">{r.data.title}</div>
+                )}
+                <Stars rating={r.data.rating} class="text-xs tracking-[1px]" />
+              </div>
+            ))}
+          </div>
+          <div class="flex flex-col border-t hairline">
+            {t.items.map((r) => (
+              <div class="grid grid-cols-[88px_minmax(0,1fr)] gap-4 py-[18px] px-1 border-b hairline">
+                <span class="meta pt-0.5">{shortDate(r.data.date)}</span>
+                <div class="flex flex-col gap-1">
+                  <div class="flex flex-wrap items-baseline gap-2.5">
+                    <span class="heading font-semibold">{r.data.title}</span>
+                    <span class="text-[13px] text-theme-text-muted-light dark:text-theme-text-muted-dark">{[r.data.year, r.data.creator].filter(Boolean).join(" · ")}</span>
+                  </div>
+                  <Stars rating={r.data.rating} class="text-[15px]" />
+                  <div class="text-[15px] [&_p]:m-0 [&_p+p]:mt-2"><r.Content /></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </Container>
+</PageLayout>
+
+<script>
+  function setupTabs() {
+    const tabs = document.querySelectorAll<HTMLButtonElement>("[role=tab]");
+    tabs.forEach((tab) =>
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => {
+          const on = t === tab;
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          const panel = document.getElementById(t.getAttribute("aria-controls") ?? "");
+          if (panel) panel.hidden = !on;
+        });
+      }),
+    );
+  }
+  setupTabs();
+  document.addEventListener("astro:after-swap", setupTabs);
+</script>

@@ -15,3 +15,16 @@ export type Socials = {
   NAME: string;
   HREF: string;
 }[];
+
+export type Now = {
+  TITLE: string;
+  STATUS: string;
+  DESCRIPTION: string;
+  BUILT_WITH?: string;
+  HREF?: string;
+};
+
+export type About = {
+  INTRO: string[];
+  OFF_THE_CLOCK: { LABEL: string; TEXT: string }[];
+};

@@ -1,0 +1,9 @@
+---
+type Props = { rating: number; class?: string };
+const { rating, class: cls } = Astro.props;
+const full = Math.floor(rating);
+const half = rating - full >= 0.5;
+const text = "★".repeat(full) + (half ? "½" : "");
+---
+
+<span class:list={["text-theme-text-link-light dark:text-theme-text-link-dark tracking-[2px]", cls]} aria-label={`${rating} out of 5 stars`} role="img">{text}</span>

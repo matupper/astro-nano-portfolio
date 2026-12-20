@@ -1,0 +1,27 @@
+---
+import { getCollection } from "astro:content";
+import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import PlayGrid from "@components/PlayGrid.astro";
+import { PLAY } from "@consts";
+
+const entries = (await getCollection("play"))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<PageLayout title={PLAY.TITLE} description={PLAY.DESCRIPTION}>
+  <Container>
+    <div class="flex flex-col gap-10">
+      <div class="animate flex flex-col gap-2.5">
+        <h1 class="heading m-0 text-4xl font-bold tracking-[-0.02em]">Play</h1>
+        <p class="m-0">{PLAY.DESCRIPTION}</p>
+      </div>
+      {entries.length > 0 ? (
+        <div class="animate"><PlayGrid entries={entries} /></div>
+      ) : (
+        <p class="animate meta m-0">Screenshots coming soon.</p>
+      )}
+    </div>
+  </Container>
+</PageLayout>

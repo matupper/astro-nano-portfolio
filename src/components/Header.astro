@@ -1,36 +1,41 @@
 ---
 import Container from "@components/Container.astro";
-import Link from "@components/Link.astro";
+import { getCollection } from "astro:content";
 import { SITE } from "@consts";
+
+const hasPlay = (await getCollection("play")).some((p) => !p.data.draft);
+
+const links = [
+  { href: "/blog", label: "journal" },
+  { href: "/projects", label: "projects" },
+  ...(hasPlay ? [{ href: "/play", label: "play" }] : []),
+  { href: "/work", label: "work" },
+  { href: "/about", label: "about" },
+];
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`) || (href === "/about" && path.startsWith("/reviews"));
 ---
 
 <header>
   <Container>
-    <div class="flex flex-wrap gap-y-2 justify-between">
-      <div class="group">
-        <Link href="/" underline={false}>
-          <div class="flex items-center gap-2 font-semibold transition-colors duration-300 ease-in-out group-hover:text-theme-text-accent">
-            <img src="/MATCube.svg" alt="" class="h-6 w-6" style="filter: saturate(0.7);" />
-            {SITE.NAME}
-          </div>
-        </Link>
-      </div>
-      <nav class="flex gap-1">
-        <Link href="/blog">
-          blog
-        </Link>
-        <span>
-          {`/`}
-        </span>
-        <Link href="/work">
-          work
-        </Link>
-        <span>
-          {`/`}
-        </span>
-        <Link href="/projects">
-          projects
-        </Link>
+    <div class="flex flex-wrap gap-3 items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-semibold heading">
+        <span class="size-2.5 rounded-[2px] bg-theme-accent" aria-hidden="true"></span>
+        {SITE.NAME}
+      </a>
+      <nav class="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[13px]">
+        {links.map(({ href, label }) => (
+          <a
+            href={href}
+            aria-current={isActive(href) ? "page" : undefined}
+            class:list={[
+              "transition-colors duration-200 hover:text-theme-text-heading-light hover:dark:text-theme-text-heading-dark",
+              isActive(href) ? "heading" : "text-theme-text-muted-light dark:text-theme-text-muted-dark",
+            ]}
+          >
+            {label}
+          </a>
+        ))}
       </nav>
     </div>
   </Container>

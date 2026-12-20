@@ -2,6 +2,7 @@
 title: "Finally Learning Blender"
 description: "After years of false starts, I finally sat down and properly learned some Blender"
 date: "01/21/2026"
+tags: ["graphics", "gamedev"]
 draft: false
 ---
 I know I haven’t posted any blog updates in the last couple of weeks, but that doesn’t mean I haven’t been learning anything cool. Life’s just been busy with school and work. That said, these past two weeks I finally did something I’ve been flirting with for almost five years: I started learning Blender—for real this time.

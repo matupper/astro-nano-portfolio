@@ -1,0 +1,176 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import SectionHeader from "@components/SectionHeader.astro";
+import Stars from "@components/Stars.astro";
+import { SITE, SOCIALS, ABOUT, ABOUT_PAGE } from "@consts";
+
+// Portrait photos: every image in src/assets/about/, in file-name order.
+const photoModules = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/about/*.{jpg,jpeg,png,webp,avif}",
+  { eager: true },
+);
+const photos = Object.keys(photoModules).sort().map((k) => photoModules[k].default);
+
+const reviews = (await getCollection("reviews"))
+  .filter((r) => !r.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const lastWatched = reviews.find((r) => r.data.kind === "movie");
+const lastRead = reviews.find((r) => r.data.kind === "book");
+const latest = [
+  lastWatched && { label: "last watched", r: lastWatched },
+  lastRead && { label: "last read", r: lastRead },
+].filter(Boolean) as { label: string; r: (typeof reviews)[number] }[];
+
+// First line of a review's body, used as the one-line quote.
+const firstLine = (body?: string) => (body ?? "").trim().split(/\n\s*\n/)[0]?.replace(/\s+/g, " ") ?? "";
+
+const offTheClock = ABOUT.OFF_THE_CLOCK.filter((x) => x.TEXT.trim());
+---
+
+<PageLayout title={ABOUT_PAGE.TITLE} description={ABOUT_PAGE.DESCRIPTION}>
+  <Container>
+    <div class="flex flex-col gap-16">
+      <section class:list={["animate grid gap-7 items-start", photos.length > 0 ? "grid-cols-[168px_minmax(0,1fr)]" : "grid-cols-1"]}>
+        {photos.length > 0 && (
+          <div class="flex flex-col gap-2.5">
+            <div class="photo-cycle group relative w-[168px] aspect-[4/5] rounded-[10px] overflow-hidden bg-black/[0.05] dark:bg-white/[0.07]" data-count={photos.length}>
+              {photos.map((src, i) => (
+                <Image
+                  src={src}
+                  alt={i === 0 ? `Photo of ${SITE.NAME}` : ""}
+                  width={336}
+                  class:list={["absolute inset-0 size-full object-cover transition-opacity duration-500", i === 0 ? "opacity-100" : "opacity-0"]}
+                  data-photo={i}
+                  loading={i === 0 ? "eager" : "lazy"}
+                />
+              ))}
+              {photos.length > 1 && (
+                <>
+                  <button type="button" data-dir="-1" aria-label="Previous photo" class="arr absolute top-1/2 left-1.5 -translate-y-1/2 w-8 h-11 rounded-md bg-black/55 text-[#DDDDDD] flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+                  </button>
+                  <button type="button" data-dir="1" aria-label="Next photo" class="arr absolute top-1/2 right-1.5 -translate-y-1/2 w-8 h-11 rounded-md bg-black/55 text-[#DDDDDD] flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
+                  </button>
+                </>
+              )}
+            </div>
+            {photos.length > 1 && (
+              <div class="flex gap-1.5 justify-center" aria-hidden="true">
+                {photos.map((_, i) => (
+                  <span data-dot={i} class:list={["size-1.5 rounded-full", i === 0 ? "bg-theme-accent" : "bg-black/25 dark:bg-white/25"]}></span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+        <div class="flex flex-col gap-3.5">
+          <h1 class="heading m-0 text-4xl leading-[1.15] font-bold tracking-[-0.02em]">About</h1>
+          {ABOUT.INTRO.map((p) => <p class="m-0">{p}</p>)}
+        </div>
+      </section>
+
+      {latest.length > 0 && (
+        <section class="animate flex flex-col gap-3.5">
+          <SectionHeader title="Right now" />
+          <div class:list={["grid gap-3", latest.length > 1 ? "grid-cols-2" : "grid-cols-1"]}>
+            {latest.map(({ label, r }) => (
+              <a href="/reviews" class="p-4 rounded-[10px] border hairline grid grid-cols-[72px_minmax(0,1fr)] gap-3.5 hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors">
+                {r.data.cover ? (
+                  <Image src={r.data.cover} alt="" width={144} class="w-[72px] aspect-[2/3] object-cover rounded" />
+                ) : (
+                  <div class="w-[72px] aspect-[2/3] rounded bg-black/[0.06] dark:bg-white/10" aria-hidden="true"></div>
+                )}
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <div class="font-mono text-xs text-theme-text-muted-light dark:text-theme-text-muted-dark">{label}</div>
+                  <div class="heading font-semibold leading-snug">{r.data.title}</div>
+                  <div class="text-[13px]">{[r.data.year, r.data.creator].filter(Boolean).join(" · ")}</div>
+                  <Stars rating={r.data.rating} class="text-[15px]" />
+                  {firstLine(r.body) && <div class="text-[13px] italic line-clamp-2">“{firstLine(r.body)}”</div>}
+                </div>
+              </a>
+            ))}
+          </div>
+          <div class="flex justify-end"><a href="/reviews" class="link font-mono text-[13px]">all reviews →</a></div>
+        </section>
+      )}
+
+      {offTheClock.length > 0 && (
+        <section class="animate flex flex-col gap-3.5">
+          <SectionHeader title="Off the clock" />
+          <div class="flex flex-col border-t hairline">
+            {offTheClock.map(({ LABEL, TEXT }) => (
+              <div class="grid grid-cols-[120px_minmax(0,1fr)] gap-4 py-3.5 px-1 border-b hairline">
+                <span class="meta pt-0.5">{LABEL}</span>
+                <span>{TEXT}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section class="animate flex flex-col gap-3 pt-6 border-t hairline">
+        <p class="heading m-0 font-semibold">Say hi.</p>
+        <div class="flex flex-wrap gap-4 font-mono text-[13px]">
+          {SOCIALS.map((s) => (
+            <a href={s.HREF} target="_blank" rel="noreferrer" class="link">{s.NAME}</a>
+          ))}
+          <a href={`mailto:${SITE.EMAIL}`} class="link">email</a>
+        </div>
+      </section>
+    </div>
+  </Container>
+</PageLayout>
+
+<style>
+  @media (hover: none) {
+    .arr { opacity: 0.7; }
+  }
+</style>
+
+<script>
+  function setupPhotoCycle() {
+    document.querySelectorAll<HTMLElement>(".photo-cycle").forEach((box) => {
+      if (box.dataset.ready) return;
+      box.dataset.ready = "1";
+      const count = Number(box.dataset.count);
+      if (count < 2) return;
+      const imgs = box.querySelectorAll<HTMLElement>("[data-photo]");
+      const dots = box.parentElement?.querySelectorAll<HTMLElement>("[data-dot]") ?? [];
+      let i = 0;
+      let timer: number | undefined;
+      const show = (n: number) => {
+        i = (n + count) % count;
+        imgs.forEach((el, k) => {
+          el.classList.toggle("opacity-100", k === i);
+          el.classList.toggle("opacity-0", k !== i);
+        });
+        dots.forEach((el, k) => {
+          el.classList.toggle("bg-theme-accent", k === i);
+          el.classList.toggle("bg-black/25", k !== i);
+          el.classList.toggle("dark:bg-white/25", k !== i);
+        });
+      };
+      const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const restart = () => {
+        window.clearInterval(timer);
+        if (!motion.matches && document.body.contains(box)) timer = window.setInterval(() => show(i + 1), 4000);
+      };
+      motion.addEventListener("change", restart);
+      box.querySelectorAll<HTMLButtonElement>("[data-dir]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          show(i + Number(btn.dataset.dir));
+          restart();
+        }),
+      );
+      document.addEventListener("astro:before-swap", () => window.clearInterval(timer), { once: true });
+      restart();
+    });
+  }
+  setupPhotoCycle();
+  document.addEventListener("astro:page-load", setupPhotoCycle);
+</script>
