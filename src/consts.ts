@@ -90,8 +90,8 @@ export const SOCIALS: Socials = [
   }
 ];
 
-// Tune Book (iOS app) privacy and support pages. Swap to the app's own inbox once it exists.
+// Tune Book (iOS app) privacy and support pages.
 export const TUNEBOOK = {
-  EMAIL: SITE.EMAIL,
+  EMAIL: "tunebook.support@gmail.com",
   UPDATED: "December 29, 2026",
 };
