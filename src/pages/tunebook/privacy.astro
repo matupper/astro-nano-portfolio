@@ -1,14 +1,12 @@
 ---
-import PageLayout from "@layouts/PageLayout.astro";
-import Container from "@components/Container.astro";
+import TuneBookLayout from "@layouts/TuneBookLayout.astro";
 import { TUNEBOOK } from "@consts";
 ---
 
-<PageLayout title="Tune Book privacy policy" description="How the Tune Book app handles your data.">
-  <Container>
-    <article class="animate">
+<TuneBookLayout title="Tune Book privacy policy" description="How the Tune Book app handles your data.">
+    <article>
       <h1>Tune Book privacy policy</h1>
-      <p class="meta">Last updated {TUNEBOOK.UPDATED}</p>
+      <p class="tb-meta">Last updated {TUNEBOOK.UPDATED}</p>
 
       <p>
         Tune Book is a guitar tuner and song journal for iPhone. It doesn't have accounts, ads,
@@ -54,5 +52,4 @@ import { TUNEBOOK } from "@consts";
       <h2>Contact</h2>
       <p>Questions? Email <a href={`mailto:${TUNEBOOK.EMAIL}`}>{TUNEBOOK.EMAIL}</a>.</p>
     </article>
-  </Container>
-</PageLayout>
+</TuneBookLayout>

@@ -1,0 +1,195 @@
+---
+// Standalone shell for the Tune Book app pages (/tunebook/*). Themed like the app
+// (warm dark brown, amber accent, serif titles), not like the portfolio site.
+import { SITE } from "@consts";
+
+type Props = {
+  title: string;
+  description: string;
+};
+
+const { title, description } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname.replace(/\/$/, "");
+const nav = [
+  { href: "/tunebook/support", label: "Support" },
+  { href: "/tunebook/privacy", label: "Privacy" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#15110E" />
+    <link rel="icon" type="image/svg+xml" href="/tunebook/favicon.svg" />
+    <link rel="apple-touch-icon" href="/tunebook/apple-touch-icon.png" />
+    <link rel="canonical" href={canonicalURL} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL("/tunebook/icon-512.png", Astro.url)} />
+  </head>
+  <body>
+    <header class="tb-wrap tb-header">
+      <a href="/tunebook/support" class="tb-brand">
+        <img src="/tunebook/favicon.svg" alt="" width="40" height="40" />
+        <span>Tune Book</span>
+      </a>
+      <nav>
+        {nav.map((n) => (
+          <a href={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}</a>
+        ))}
+      </nav>
+    </header>
+
+    <main class="tb-wrap">
+      <slot />
+    </main>
+
+    <footer class="tb-wrap tb-footer">
+      <span>Tune Book is made by <a href="/">{SITE.NAME}</a>.</span>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --tb-bg: #15110e;
+    --tb-surface: #201a16;
+    --tb-border: #3a2f28;
+    --tb-text: #f4ece1;
+    --tb-muted: #a8998a;
+    --tb-faint: #6e6258;
+    --tb-accent: #e9a23b;
+    --tb-serif: Georgia, "Times New Roman", serif;
+    --tb-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--tb-bg);
+    color: var(--tb-text);
+    font-family: var(--tb-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(1200px 500px at 50% -200px, #3a2a1c 0%, transparent 70%),
+      var(--tb-bg);
+  }
+
+  .tb-wrap {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  main.tb-wrap { flex: 1; padding-bottom: 48px; }
+
+  .tb-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+
+  .tb-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--tb-text);
+    text-decoration: none;
+    font-family: var(--tb-serif);
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  .tb-brand img { border-radius: 9px; }
+
+  .tb-header nav { display: flex; gap: 6px; }
+
+  .tb-header nav a {
+    color: var(--tb-muted);
+    text-decoration: none;
+    font-size: 15px;
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  .tb-header nav a:hover { color: var(--tb-text); }
+
+  .tb-header nav a[aria-current="page"] {
+    color: var(--tb-accent);
+    background: var(--tb-surface);
+    border: 1px solid var(--tb-border);
+  }
+
+  main h1, main h2, main h3 {
+    font-family: var(--tb-serif);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--tb-text);
+  }
+
+  main h1 { font-size: 34px; margin: 8px 0 6px; }
+  main h2 { font-size: 22px; margin: 36px 0 8px; }
+  main h3 { font-size: 18px; margin: 0 0 6px; }
+
+  main p, main li { color: var(--tb-text); }
+  main p { margin: 0 0 14px; }
+  main ul { padding-left: 22px; margin: 0 0 14px; }
+  main li { margin-bottom: 6px; }
+  main strong { font-weight: 600; }
+
+  main a { color: var(--tb-accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+  .tb-meta { color: var(--tb-muted); font-size: 14px; margin-bottom: 28px; }
+
+  .tb-card {
+    background: var(--tb-surface);
+    border: 1px solid var(--tb-border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+  }
+
+  .tb-card p:last-child { margin-bottom: 0; }
+
+  .tb-button {
+    display: inline-block;
+    background: var(--tb-accent);
+    color: #1a1208 !important;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 999px;
+    margin: 6px 0 10px;
+  }
+
+  .tb-footer {
+    padding-top: 24px;
+    padding-bottom: 36px;
+    color: var(--tb-faint);
+    font-size: 14px;
+    border-top: 1px solid var(--tb-border);
+  }
+
+  .tb-footer a { color: var(--tb-muted); }
+</style>

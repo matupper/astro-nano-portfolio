@@ -1,38 +1,42 @@
 ---
-import PageLayout from "@layouts/PageLayout.astro";
-import Container from "@components/Container.astro";
+import TuneBookLayout from "@layouts/TuneBookLayout.astro";
 import { TUNEBOOK } from "@consts";
 ---
 
-<PageLayout title="Tune Book support" description="Help and contact for the Tune Book app.">
-  <Container>
-    <article class="animate">
+<TuneBookLayout title="Tune Book support" description="Help and contact for the Tune Book app.">
+    <article>
       <h1>Tune Book support</h1>
 
       <p>
-        Found a bug, have an idea, or need help? Email
-        <a href={`mailto:${TUNEBOOK.EMAIL}`}>{TUNEBOOK.EMAIL}</a> and I'll get back to you.
+        Found a bug, have an idea, or need help? Send an email and I'll get back to you.
         Telling me your iPhone model and iOS version helps.
       </p>
+      <a class="tb-button" href={`mailto:${TUNEBOOK.EMAIL}?subject=Tune%20Book`}>Email support</a>
+      <p class="tb-meta">{TUNEBOOK.EMAIL}</p>
 
       <h2>Common questions</h2>
 
-      <h3>The tuner isn't hearing anything</h3>
-      <p>
+      <div class="tb-card">
+        <h3>The tuner isn't hearing anything</h3>
+        <p>
         Tune Book needs microphone access. Go to Settings, then Tune Book, and turn on Microphone.
       </p>
+      </div>
 
-      <h3>How do I move my songs to a new phone?</h3>
-      <p>
+      <div class="tb-card">
+        <h3>How do I move my songs to a new phone?</h3>
+        <p>
         Your journal lives only on your phone. Open Songs, then Backup, and tap Export to save a
         file. On the new phone, open the same screen and tap Import.
       </p>
+      </div>
 
-      <h3>Lyrics or album art won't load</h3>
-      <p>These need an internet connection. Everything else works offline.</p>
+      <div class="tb-card">
+        <h3>Lyrics or album art won't load</h3>
+        <p>These need an internet connection. Everything else works offline.</p>
+      </div>
 
       <h2>Privacy</h2>
       <p>Read the <a href="/tunebook/privacy">privacy policy</a>.</p>
     </article>
-  </Container>
-</PageLayout>
+</TuneBookLayout>
