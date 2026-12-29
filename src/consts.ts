@@ -89,3 +89,9 @@ export const SOCIALS: Socials = [
     HREF: "https://www.linkedin.com/in/matias-tupper",
   }
 ];
+
+// Tune Book (iOS app) privacy and support pages.
+export const TUNEBOOK = {
+  EMAIL: "tunebook.support@gmail.com",
+  UPDATED: "December 29, 2026",
+};
